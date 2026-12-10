@@ -20,7 +20,7 @@ export const getCart = async (req: AuthRequest, res: Response) => {
 
     const cart = await Cart.findOne({ user: userId }).populate(
       "items.product",
-      "name photo price",
+      "name photo price brand",
     );
 
     res.status(200).json({
@@ -111,7 +111,7 @@ export const updateCart = async (req: AuthRequest, res: Response) => {
         upsert: true,
         runValidators: true,
       },
-    ).populate("items.product", "name photo price");
+    ).populate("items.product", "name photo price brand");
 
     res.status(200).json({
       status: "success",
@@ -157,7 +157,7 @@ export const checkoutCart = async (req: AuthRequest, res: Response) => {
 
     const cart = await Cart.findOne({ user: userId }).populate(
       "items.product",
-      "name photo price",
+      "name photo price brand",
     );
 
     if (!cart || cart.items.length === 0) {
@@ -174,6 +174,7 @@ export const checkoutCart = async (req: AuthRequest, res: Response) => {
         name: string;
         photo: string;
         price: number;
+        brand?: string;
       };
 
       return {
