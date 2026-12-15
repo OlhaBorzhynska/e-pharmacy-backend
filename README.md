@@ -38,6 +38,11 @@
 | **Joi**               | Request validation                |
 | **dotenv**            | Environment variable management   |
 | **cors**            | Cross-Origin Resource Sharing configuration   |
+| **Swagger (OpenAPI)** | API documentation                 |
+
+## 📖 API Documentation
+
+Full API documentation is available through [Swagger UI](https://e-pharmacy-backend-kml7.onrender.com/api-docs/).
 
 ## 🔐 Authentication
 
